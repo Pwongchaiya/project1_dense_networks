@@ -1,8 +1,6 @@
 # CSB 410 Deep Learning — Project 1: Image Classification with Dense Neural Networks
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME/blob/main/project1_dense_networks.ipynb)
-
-> **Before submitting:** replace `YOUR-GITHUB-USERNAME/YOUR-REPO-NAME` with this repository's path in three places: the badge above, the clone command below, and the first two cells of the notebook (the badge and the clone command in its README cell). Also replace "Your Name" in the notebook's title cell.
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/pwongchaiya/project1_dense_networks/blob/main/project1_dense_networks.ipynb)
 
 This project trains and compares six fully connected (dense) neural networks on the [Fashion MNIST](https://github.com/zalandoresearch/fashion-mnist) clothing-image dataset using Keras: two architecture templates (shallow and deep) crossed with three hidden-layer activation functions (ReLU, Sigmoid, Tanh). Each model trains until its validation loss stops improving (early stopping), and all six are evaluated on the held-out test set with learning curves, confusion matrices, classification reports, and a side-by-side results table. For extra credit, the complete experiment is repeated on [CIFAR-10](https://www.cs.toronto.edu/~kriz/cifar.html) converted to grayscale, and the two datasets are compared.
 
@@ -48,8 +46,8 @@ Requirements: Git, Python 3.12 (TensorFlow 2.18 does not support 3.13 or newer),
 Requires [Anaconda or Miniconda](https://docs.anaconda.com/miniconda/).
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME.git
-cd YOUR-REPO-NAME
+git clone https://github.com/pwongchaiya/project1_dense_networks.git
+cd project1_dense_networks
 conda env create -f requirements.yml
 conda activate csb410-project1
 jupyter lab project1_dense_networks.ipynb
@@ -58,8 +56,8 @@ jupyter lab project1_dense_networks.ipynb
 ### Option B: venv + pip
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/YOUR-REPO-NAME.git
-cd YOUR-REPO-NAME
+git clone https://github.com/pwongchaiya/project1_dense_networks.git
+cd project1_dense_networks
 python -m venv .venv
 .venv\Scripts\activate          # Windows (PowerShell or cmd)
 source .venv/bin/activate       # macOS / Linux
@@ -83,6 +81,5 @@ The first code cells set a random seed of 42 for Python's `random` module, NumPy
 
 - [ ] Repository visibility is **Private** (Settings → General → Danger Zone → Change visibility).
 - [ ] The professor and TAs are added as collaborators (Settings → Collaborators), using the usernames from the Canvas Reference Information module.
-- [ ] `YOUR-GITHUB-USERNAME/YOUR-REPO-NAME` is replaced everywhere (see the note at the top) and the badge opens the notebook.
 - [ ] The notebook is committed **with its outputs** (it is saved fully executed; if you re-run it, save it again before committing).
 - [ ] The repository URL is submitted on Canvas.
