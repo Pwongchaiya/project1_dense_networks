@@ -4,6 +4,7 @@ from src.configurations.pipeline_contracts import ModelConfigurations
 from src.configurations.experiment_configurations import (
     ACTIVATION_DISPLAY_NAMES,
     ACTIVATION_FUNCTIONS,
+    DROPOUT_RATE,
     LOSS_FUNCTION_NAME,
     METRIC_NAMES,
     OPTIMIZER_NAME,
@@ -35,6 +36,7 @@ def build_dense_classifier_model(
     for hidden_units in hidden_layer_sizes:
         dense_layer = keras.layers.Dense(units=hidden_units, activation=activation_function)
         classifier_model.add(dense_layer)
+        classifier_model.add(keras.layers.Dropout(DROPOUT_RATE))
 
     output_layer = keras.layers.Dense(units=num_classes, activation='softmax')
     classifier_model.add(output_layer)

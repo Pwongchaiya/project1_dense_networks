@@ -70,4 +70,8 @@ def compile_mock_classifier_model(
     input_classifier_model.compile(optimizer=input_optimizer, loss=input_loss, metrics=input_metrics)
 
 def describe_layers(model: keras.Model) -> list[tuple[int, str]]:
-    return [(layer.units, layer.activation.__name__) for layer in model.layers]
+    return [
+        (layer.units, layer.activation.__name__)
+        for layer in model.layers
+        if isinstance(layer, keras.layers.Dense)
+    ]

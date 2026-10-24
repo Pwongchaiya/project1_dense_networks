@@ -1,6 +1,7 @@
 from unittest.mock import patch
 
 import pytest
+from tensorflow import keras
 from conftest import (
     compile_mock_classifier_model,
     create_mock_keras_model,
@@ -9,6 +10,7 @@ from conftest import (
     generate_random_layer_inputs,
     generate_random_layer_name,
 )
+from src.configurations.experiment_configurations import DROPOUT_RATE
 from src.configurations.pipeline_contracts import ModelConfigurations
 from src.model.model_building import (
     build_dense_classifier_model,
@@ -103,6 +105,11 @@ def test_build_dense_classifier_model_matches_expected_keras_model(input_configu
     assert describe_layers(actual_classifier_model) == describe_layers(expected_classifier_model)
     assert actual_classifier_model.input_shape == expected_classifier_model.input_shape
     assert actual_classifier_model.output_shape == expected_classifier_model.output_shape
+    actual_dropout_rates = [
+        layer.rate for layer in actual_classifier_model.layers
+        if isinstance(layer, keras.layers.Dropout)
+    ]
+    assert actual_dropout_rates == [DROPOUT_RATE] * len(expected_hidden_layer_sizes)
 
 @pytest.mark.parametrize(
     "input_optimizer, input_loss, input_metrics",
