@@ -1,6 +1,7 @@
 import numpy as np
 from tensorflow import keras
 
+from src.configurations.experiment_configurations import BATCH_SIZE
 from src.configurations.pipeline_contracts import TrainingConfigurations, TrainingResults
 
 
@@ -21,6 +22,7 @@ def train_model(
         x=x_images,
         y=y_labels,
         epochs=training_configurations.epoch_cap,
+        batch_size=BATCH_SIZE,
         validation_split=training_configurations.validation_split,
         callbacks=[early_stopping_callback],
         verbose=0
