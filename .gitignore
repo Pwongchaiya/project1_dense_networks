@@ -1,0 +1,19 @@
+# Datasets are downloaded by Keras at runtime and cached in data/. They are large (about 350 MB once
+# CIFAR-10 is extracted), freely re-downloadable, and not ours to redistribute, so keep them out of Git.
+# The README inside data/ is tracked so the folder and its purpose are visible in the repository.
+data/*
+!data/README.md
+
+# Jupyter and Python artifacts
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+
+# Local environments and editor/OS files
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
